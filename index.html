@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MAREA — מגורי בוטיק מול הים בהרצליה | פרויקט קונספט</title>
+    <meta
+      name="description"
+      content="בית מול הים בהרצליה פיתוח. שלוש תכניות דירה, מבט מהסלון בשקיעה והדגמה של אתר לפרויקט מגורים דמיוני."
+    />
+    <meta name="theme-color" content="#282b25" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="fonts/MareaHof-Medium.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/MareaHof-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="signature" viewBox="0 0 558 122">
+        <g fill="currentColor" stroke="none" fill-rule="evenodd">
+          <path d="M0 106V0h13l48 90L106 0h13v106h-14V9L56 108h-2L3 11v95z" />
+          <path id="letter-a" d="M136 106 185 0h2l48 106h-15l-14-31h-52l-14 31zm19-34h49.7L180 17z" />
+          <path
+            d="M250 106V0h33c29 0 47 7 47 27 0 16-13 27-37 29 26 10 28 50 77 63v2c-62-2-71-64-90-64h-16v49zm14-52h18c25 0 33-12 33-27 0-17-11-24-32-24h-19z"
+          />
+          <path d="M360 0h78v3h-64v46h52v3h-52v51h66v3h-80z" />
+          <use href="#letter-a" x="323" />
+        </g>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M23 12H1m6-6-6 6 6 6" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M20 20 4 4m0 13V4h13" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20" /></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" /></symbol>
+      <symbol id="share" viewBox="0 0 24 24">
+        <circle cx="5" cy="12" r="3" />
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="m8 11 7-5M8 13l7 5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#residences">דילוג לבחירת דירה</a>
+    <header id="header">
+      <div class="bar">
+        <a class="wordmark" href="#home" aria-label="MAREA לעמוד הבית"
+          ><svg class="logo" aria-hidden="true"><use href="#signature" /></svg
+        ></a>
+        <nav id="mainnav" aria-label="ניווט ראשי">
+          <a href="#project">הבית</a><a href="#residences">הדירות</a><a href="#light">מיום ללילה</a
+          ><button data-gallery>גלריה</button><a href="#studio">ליזמים</a>
+        </nav>
+        <button class="cta contact" data-contact>
+          יצירת קשר<svg aria-hidden="true"><use href="#out" /></svg>
+        </button>
+        <button id="menu" aria-label="פתיחת תפריט" aria-controls="mainnav" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" data-scene="coast" id="home" aria-labelledby="name">
+        <div class="landscape">
+          <picture
+            ><source media="(max-aspect-ratio: 1/1)" srcset="assets/portrait.webp" />
+            <img
+              id="cover"
+              src="assets/coast.webp"
+              alt="הדמיה של מרפסות אבן מעוגלות מול הים בשעת שקיעה"
+              fetchpriority="high"
+              width="1672"
+              height="941"
+          /></picture>
+        </div>
+        <div class="identity">
+          <h1 id="name" dir="ltr">
+            <span class="sr">MAREA</span><svg class="logo" aria-hidden="true"><use href="#signature" /></svg>
+          </h1>
+          <p>מגורי חוף בהרצליה פיתוח</p>
+          <a class="cta primary" href="#residences"
+            >לבחירת דירה<svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="deck">
+          <div class="steps" dir="ltr">
+            <button class="icon-btn" id="prev" aria-label="לתמונה הקודמת">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button class="icon-btn" id="next" aria-label="לתמונה הבאה">
+              <svg class="right" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button class="icon-btn" id="motion-toggle" aria-label="השהיית התנועה" hidden>
+              <svg class="pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" /></svg>
+              <svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5 19 12 7 19.5z" /></svg>
+            </button>
+            <span id="slide-state" dir="rtl" aria-live="polite">הבניין מול הים</span>
+          </div>
+          <a class="down" href="#project" aria-label="גלילה לחלק הבא"
+            ><svg aria-hidden="true"><use href="#arrow" /></svg
+          ></a>
+          <button aria-label="לגלריה המלאה" class="all-photos" data-gallery>
+            <img src="assets/salon-thumb.webp" alt="" width="96" height="60" /><span>לגלריה המלאה</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="project" class="wrap talk">
+        <div class="story">
+          <h2>מכל סלון<br />רואים את הים</h2>
+          <p>עץ זית מצל על ספסל האבן בכניסה. מעליו, חמש קומות של מרפסות מעוגלות שפונות למערב.</p>
+          <p>
+            בכל אחת מ־12 הדירות דלתות הזכוכית נפתחות לכל רוחב הסלון. אפשר לשבת סביב השולחן בפנים ולהרגיש את
+            הרוח מהים.
+          </p>
+          <small>זהו פרויקט להמחשה. הדירות אינן מוצעות למכירה.</small>
+        </div>
+        <button data-gallery="1" class="courtyard" aria-label="הגדלת תמונת חצר הכניסה">
+          <img
+            src="assets/entry.webp"
+            srcset="assets/entry-sm.webp 880w, assets/entry.webp 1672w"
+            sizes="(max-width:760px) 100vw, 55vw"
+            loading="lazy"
+            width="1672"
+            height="941"
+            alt="עץ זית וספסל אבן בחצר הכניסה"
+          /><span class="icon-btn"
+            ><svg aria-hidden="true"><use href="#expand" /></svg
+          ></span>
+        </button>
+      </section>
+      <section class="apartments" id="residences">
+        <div class="wrap">
+          <div class="choose">
+            <h2>הדירות</h2>
+            <button id="compare" class="text-button">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h8v16H2zM14 4h8v16h-8z" /></svg>השוואת
+              דירות
+            </button>
+          </div>
+          <div class="selector" role="group" aria-label="טיפוס דירה">
+            <button aria-pressed="true" data-type="a">3 חדרים</button>
+            <button aria-pressed="false" data-type="b">4 חדרים</button>
+            <button aria-pressed="false" data-type="c">פנטהאוז</button>
+          </div>
+          <div class="residence">
+            <div class="details">
+              <div aria-live="polite" aria-atomic="true" id="unit-info"></div>
+              <div class="actions">
+                <button class="cta deep" data-contact="unit">
+                  בירור על הדירה<svg aria-hidden="true"><use href="#arrow" /></svg></button
+                ><button class="text-button" id="share-unit">
+                  <svg aria-hidden="true"><use href="#share" /></svg>שיתוף
+                </button>
+              </div>
+              <div id="share-result" role="status"></div>
+            </div>
+            <button class="plan" id="zoom" aria-label="הגדלת תכנית הדירה. תכנית להמחשה, ללא קנה מידה">
+              <img
+                width="740"
+                height="520"
+                id="plan"
+                src="assets/plan-a.svg"
+                alt="תכנית דירת 3 חדרים"
+                loading="lazy"
+              />
+              <span>תכנית להמחשה, ללא קנה מידה</span
+              ><span class="icon-btn"
+                ><svg aria-hidden="true"><use href="#expand" /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="light" aria-labelledby="light-title">
+        <img loading="lazy" src="assets/salon.webp" alt="סלון הפונה לים באור של אחר הצהריים" />
+        <img loading="lazy" src="assets/night.webp" alt="אותו סלון לאחר השקיעה" id="evening" />
+        <div class="light-copy">
+          <h2 id="light-title">אור אחרון בסלון</h2>
+          <p>הזיזו את המחוון כדי לעבור משעת הזהב לערב.</p>
+        </div>
+        <div class="dimmer" dir="ltr">
+          <button data-time="0" aria-label="אור אחר הצהריים">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+            </svg>
+          </button>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            id="time"
+            aria-label="מעבר מתאורת יום ללילה"
+            aria-valuetext="אחר הצהריים"
+          />
+          <button data-time="100" aria-label="אור לילה">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 14A9.4 9.4 0 0 1 10 3 9.4 9.4 0 1 0 21 14Z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section id="studio" class="wrap end">
+        <h2>מה יראו מהחלון<br />בפרויקט שלכם?</h2>
+        <div class="pitch">
+          <p>את MAREA יצרתי כדי להראות ליזמים איך אפשר להכיר דירה עוד לפני שנכנסים אליה.</p>
+          <p>ספרו לי איפה אתם בונים ומה הייתם רוצים שאנשים יראו בביקור הראשון.</p>
+          <a class="cta deep" id="email" href="mailto:Oshri.testamind@gmail.com?subject=MAREA"
+            >בואו נדבר<svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+          <a class="mail" dir="ltr" href="mailto:Oshri.testamind@gmail.com">Oshri.testamind@gmail.com</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#home" class="wordmark" aria-label="MAREA חזרה לראש העמוד"
+        ><svg class="logo" aria-hidden="true"><use href="#signature" /></svg
+      ></a>
+      <small>פרויקט דמיוני לתיק עבודות. ההדמיות נוצרו בבינה מלאכותית.</small>
+      <a class="icon-btn" href="#home" aria-label="חזרה למעלה"
+        ><svg class="up" aria-hidden="true"><use href="#arrow" /></svg
+      ></a>
+    </footer>
+    <dialog id="viewer" aria-label="גלריית הדמיות">
+      <button class="close icon-btn" aria-label="סגירת גלריה" autofocus>
+        <svg aria-hidden="true"><use href="#cross" /></svg>
+      </button>
+      <img class="large" alt="" />
+      <div class="caption">
+        <span aria-live="polite"></span>
+        <div dir="ltr">
+          <button class="icon-btn previous" aria-label="לתמונה הקודמת">
+            <svg aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+          <button class="icon-btn following" aria-label="לתמונה הבאה">
+            <svg class="right" aria-hidden="true"><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </div>
+      <div id="thumbs"></div>
+    </dialog>
+    <dialog id="panel" aria-labelledby="panel-title">
+      <button class="close icon-btn" aria-label="סגירה" autofocus>
+        <svg aria-hidden="true"><use href="#cross" /></svg>
+      </button>
+      <svg class="logo kicker" aria-hidden="true"><use href="#signature" /></svg>
+      <h2 id="panel-title"></h2>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
